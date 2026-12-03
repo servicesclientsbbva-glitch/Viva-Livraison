@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <script>
+      (function () {
+        const TRANSLATIONS = {
+          fr: {
+            doc_title: "Viva Livraison Express — Suivi de colis international & national",
+            utility_left: "<strong>VIVA LIVRAISON EXPRESS</strong> — Réseau logistique international & national",
+            utility_right: "🔒 Suivi temps réel 24h/24",
+            brand_sub: "Express Logistics",
+            nav_track: "Suivre un colis",
+            nav_ship: "Expédier",
+            nav_drop: "Points relais",
+            hero_kicker: "Suivi en temps réel",
+            hero_h1: "Suivez votre envoi Viva Livraison",
+            hero_p: "Saisissez votre numéro de suivi pour consulter immédiatement la position de votre colis, les étapes de transit et l'estimation de livraison.",
+            track_placeholder: "Entrez votre numéro de suivi (ex : VIVA-849201-BJ)",
+            btn_track: "Rechercher ➔",
+            lbl_tracking: "Numéro de suivi",
+            step_1: "Enregistré",
+            step_2: "En transit",
+            step_3: "En livraison",
+            step_4: "Livré",
+            lbl_origin: "Origine",
+            lbl_destination: "Destination",
+            lbl_hub: "Hub actuel",
+            lbl_eta: "Livraison estimée",
+            lbl_specs: "Service & Poids",
+            lbl_recipient: "Destinataire (masqué)",
+            timeline_h3: "Historique des étapes",
+            not_found_h3: "Numéro de suivi introuvable",
+            not_found_p: "Aucun colis ne correspond à ce numéro dans la base Viva Livraison. Vérifiez le code saisi ou réessayez.",
+            svc_1_h4: "Livraison Express Prioritaire",
+            svc_1_p: "Acheminement rapide de vos plis et marchandises avec traçabilité à chaque point de contrôle.",
+            svc_2_h4: "Suivi Transparent",
+            svc_2_p: "Chaque passage en hub logistique ou contrôle douanier est horodaté et visible instantanément.",
+            svc_3_h4: "Protection des Données",
+            svc_3_p: "Les coordonnées sensibles des clients sont partiellement masquées sur l'interface publique.",
+            footer_copy: "© 2026 <strong>Viva Livraison Express</strong>. Tous droits réservés.",
+            footer_terms: "Conditions générales",
+            footer_privacy: "Confidentialité",
+            status_registered: "Enregistré",
+            status_transit: "En transit",
+            status_customs: "Contrôle / Hub",
+            status_delivery: "En cours de livraison",
+            status_delivered: "Livré",
+            status_hold: "Bloqué / Incident",
+            step_singular: "étape",
+            step_plural: "étapes",
+            eta_tbd: "À confirmer",
+            client_fallback: "Client Viva",
+            alert_prefix: "⚠️ Information importante : "
+          },
+          en: {
+            doc_title: "Viva Livraison Express — International & National Parcel Tracking",
+            utility_left: "<strong>VIVA LIVRAISON EXPRESS</strong> — International & national logistics network",
+            utility_right: "🔒 Real-time tracking 24/7",
+            brand_sub: "Express Logistics",
+            nav_track: "Track a parcel",
+            nav_ship: "Ship",
+            nav_drop: "Drop-off points",
+            hero_kicker: "Real-time tracking",
+            hero_h1: "Track your Viva Livraison shipment",
+            hero_p: "Enter your tracking number to immediately check your parcel's location, transit steps, and estimated delivery.",
+            track_placeholder: "Enter your tracking number (e.g. VIVA-849201-BJ)",
+            btn_track: "Track ➔",
+            lbl_tracking: "Tracking number",
+            step_1: "Registered",
+            step_2: "In transit",
+            step_3: "Out for delivery",
+            step_4: "Delivered",
+            lbl_origin: "Origin",
+            lbl_destination: "Destination",
+            lbl_hub: "Current hub",
+            lbl_eta: "Estimated delivery",
+            lbl_specs: "Service & Weight",
+            lbl_recipient: "Recipient (masked)",
+            timeline_h3: "Shipment history",
+            not_found_h3: "Tracking number not found",
+            not_found_p: "No shipment matches this number in the Viva Livraison database. Check the code entered or try again.",
+            svc_1_h4: "Priority Express Delivery",
+            svc_1_p: "Fast transport for your documents and goods with tracking at every checkpoint.",
+            svc_2_h4: "Transparent Tracking",
+            svc_2_p: "Every logistics hub or customs check is timestamped and visible right away.",
+            svc_3_h4: "Data Protection",
+            svc_3_p: "Sensitive customer contact details are partially masked on the public interface.",
+            footer_copy: "© 2026 <strong>Viva Livraison Express</strong>. All rights reserved.",
+            footer_terms: "Terms & Conditions",
+            footer_privacy: "Privacy",
+            status_registered: "Registered",
+            status_transit: "In transit",
+            status_customs: "Customs / Hub",
+            status_delivery: "Out for delivery",
+            status_delivered: "Delivered",
+            status_hold: "On hold / Issue",
+            step_singular: "step",
+            step_plural: "steps",
+            eta_tbd: "To be confirmed",
+            client_fallback: "Viva Client",
+            alert_prefix: "⚠️ Important notice: "
+          },
+          es: {
+            doc_title: "Viva Livraison Express — Seguimiento de envíos internacional y nacional",
+            utility_left: "<strong>VIVA LIVRAISON EXPRESS</strong> — Red logística internacional y nacional",
+            utility_right: "🔒 Seguimiento en tiempo real 24/7",
+            brand_sub: "Express Logistics",
+            nav_track: "Rastrear envío",
+            nav_ship: "Enviar",
+            nav_drop: "Puntos de entrega",
+            hero_kicker: "Seguimiento en tiempo real",
+            hero_h1: "Rastrea tu envío de Viva Livraison",
+            hero_p: "Ingresa tu número de seguimiento para consultar al instante la ubicación de tu paquete, las etapas de tránsito y la entrega estimada.",
+            track_placeholder: "Ingresa tu número de seguimiento (ej.: VIVA-849201-BJ)",
+            btn_track: "Buscar ➔",
+            lbl_tracking: "Número de seguimiento",
+            step_1: "Registrado",
+            step_2: "En tránsito",
+            step_3: "En reparto",
+            step_4: "Entregado",
+            lbl_origin: "Origen",
+            lbl_destination: "Destino",
+            lbl_hub: "Centro actual",
+            lbl_eta: "Entrega estimada",
+            lbl_specs: "Servicio y peso",
+            lbl_recipient: "Destinatario (oculto)",
+            timeline_h3: "Historial de eventos",
+            not_found_h3: "Número de seguimiento no encontrado",
+            not_found_p: "Ningún envío coincide con este número en la base de Viva Livraison. Verifica el código o inténtalo de nuevo.",
+            svc_1_h4: "Entrega Exprés Prioritaria",
+            svc_1_p: "Envío rápido de tus paquetes y mercancías con trazabilidad en cada punto de control.",
+            svc_2_h4: "Seguimiento Transparente",
+            svc_2_p: "Cada paso por centro logístico o aduana queda registrado con hora y visible al instante.",
+            svc_3_h4: "Protección de Datos",
+            svc_3_p: "Los datos sensibles de los clientes se muestran parcialmente ocultos en la vista pública.",
+            footer_copy: "© 2026 <strong>Viva Livraison Express</strong>. Todos los derechos reservados.",
+            footer_terms: "Términos y condiciones",
+            footer_privacy: "Privacidad",
+            status_registered: "Registrado",
+            status_transit: "En tránsito",
+            status_customs: "Aduana / Centro",
+            status_delivery: "En reparto",
+            status_delivered: "Entregado",
+            status_hold: "Retenido / Incidencia",
+            step_singular: "evento",
+            step_plural: "eventos",
+            eta_tbd: "Por confirmar",
+            client_fallback: "Cliente Viva",
+            alert_prefix: "⚠️ Aviso importante: "
+          }
+        };
+
+        const FR_DEFAULTS = {
+          doc_title: "Viva Livraison Express — Suivi de colis international & national",
+          utility_left: "<strong>VIVA LIVRAISON EXPRESS</strong> — Réseau logistique international & national",
+          utility_right: "🔒 Suivi temps réel 24h/24",
+          brand_sub: "Express Logistics",
+          nav_track: "Suivre un colis",
+          nav_ship: "Expédier",
+          nav_drop: "Points relais",
+          hero_kicker: "Suivi en temps réel",
+          hero_h1: "Suivez votre envoi Viva Livraison",
+          hero_p: "Saisissez votre numéro de suivi pour consulter immédiatement la position de votre colis, les étapes de transit et l'estimation de livraison.",
+          track_placeholder: "Entrez votre numéro de suivi (ex : VIVA-849201-BJ)",
+          btn_track: "Rechercher ➔",
+          lbl_tracking: "Numéro de suivi",
+          step_1: "Enregistré",
+          step_2: "En transit",
+          step_3: "En livraison",
+          step_4: "Livré",
+          lbl_origin: "Origine",
+          lbl_destination: "Destination",
+          lbl_hub: "Hub actuel",
+          lbl_eta: "Livraison estimée",
+          lbl_specs: "Service & Poids",
+          lbl_recipient: "Destinataire (masqué)",
+          timeline_h3: "Historique des étapes",
+          not_found_h3: "Numéro de suivi introuvable",
+          not_found_p: "Aucun colis ne correspond à ce numéro dans la base Viva Livraison. Vérifiez le code saisi ou réessayez.",
+          svc_1_h4: "Livraison Express Prioritaire",
+          svc_1_p: "Acheminement rapide de vos plis et marchandises avec traçabilité à chaque point de contrôle.",
+          svc_2_h4: "Suivi Transparent",
+          svc_2_p: "Chaque passage en hub logistique ou contrôle douanier est horodaté et visible instantanément.",
+          svc_3_h4: "Protection des Données",
+          svc_3_p: "Les coordonnées sensibles des clients sont partiellement masquées sur l'interface publique.",
+          footer_copy: "© 2026 <strong>Viva Livraison Express</strong>. Tous droits réservés.",
+          footer_terms: "Conditions générales",
+          footer_privacy: "Confidentialité",
+          status_registered: "Enregistré",
+          status_transit: "En transit",
+          status_customs: "Contrôle / Hub",
+          status_delivery: "En cours de livraison",
+          status_delivered: "Livré",
+          status_hold: "Bloqué / Incident",
+          step_singular: "étape",
+          step_plural: "étapes",
+          eta_tbd: "À confirmer",
+          client_fallback: "Client Viva",
+          alert_prefix: "⚠️ Information importante : "
+        };
+
+        function detectLang() {
+          const params = new URLSearchParams(window.location.search);
+          const forced = (params.get("lang") || "").toLowerCase();
+          if (TRANSLATIONS[forced]) return forced;
+          const navLangs = Array.isArray(navigator.languages) && navigator.languages.length
+            ? navigator.languages
+            : [navigator.language || "fr"];
+          for (const entry of navLangs) {
+            const code = String(entry || "").toLowerCase().split("-")[0];
+            if (TRANSLATIONS[code]) return code;
+          }
+          return "fr";
+        }
+
+        const activeLang = detectLang();
+        const dict = activeLang === "fr" ? FR_DEFAULTS : Object.assign({}, FR_DEFAULTS, TRANSLATIONS[activeLang]);
+
+        window.VivaI18n = {
+          lang: activeLang,
+          t(key) {
+            return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (FR_DEFAULTS[key] || "");
+          }
+        };
+
+        function applyStaticTranslations() {
+          document.documentElement.lang = activeLang;
+          document.title = window.VivaI18n.t("doc_title");
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.getAttribute("data-i18n");
+            el.textContent = window.VivaI18n.t(key);
+          });
+          document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+            const key = el.getAttribute("data-i18n-html");
+            el.innerHTML = window.VivaI18n.t(key);
+          });
+          document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+            const key = el.getAttribute("data-i18n-placeholder");
+            el.setAttribute("placeholder", window.VivaI18n.t(key));
+          });
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", applyStaticTranslations);
+        } else {
+          applyStaticTranslations();
+        }
+      })();
+    </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Viva Livraison Express — Suivi de colis international & national</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --viva-yellow: #FFCC00;
+      --viva-yellow-dark: #E6B800;
+      --viva-red: #D40511;
+      --viva-red-dark: #A8000A;
+      --text-dark: #111827;
+      --text-muted: #4B5563;
+      --bg-page: #F4F5F7;
+      --bg-white: #FFFFFF;
+      --border-light: #E5E7EB;
+      --success: #059669;
+      --warning: #D97706;
+      --danger: #DC2626;
+      --shadow-card: 0 12px 32px -4px rgba(17, 24, 39, 0.08);
+      --shadow-hero: 0 20px 40px -10px rgba(0, 0, 0, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    .top-utility {
+      background: #111827;
+      color: #E5E7EB;
+      font-size: 0.76rem;
+      padding: 6px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    header.main-header {
+      background: linear-gradient(90deg, var(--viva-yellow) 0%, #FFE047 100%);
+      border-bottom: 4px solid var(--viva-red);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+    }
+    .brand-badge {
+      background: var(--viva-red);
+      color: var(--viva-yellow);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.35rem;
+      letter-spacing: -0.04em;
+      padding: 6px 14px;
+      border-radius: 4px;
+      transform: skewX(-10deg);
+      box-shadow: 3px 3px 0 rgba(17, 24, 39, 0.2);
+    }
+    .brand-badge span { display: inline-block; transform: skewX(10deg); }
+    .brand-title { display: flex; flex-direction: column; }
+    .brand-title strong {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #111827;
+    }
+    .brand-title small {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--viva-red);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .nav-pills span { color: #1F2937; padding: 6px 10px; border-radius: 6px; }
+    .nav-pills span.active { background: rgba(212, 5, 17, 0.12); color: var(--viva-red); }
+
+    .hero-section {
+      background: linear-gradient(135deg, #1F2937 0%, #111827 65%, #29090B 100%);
+      color: #FFFFFF;
+      padding: 46px 20px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -40px;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(255, 204, 0, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-container { max-width: 920px; margin: 0 auto; position: relative; z-index: 2; }
+    .hero-kicker {
+      display: inline-block;
+      background: var(--viva-yellow);
+      color: #111827;
+      font-weight: 800;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .hero-container h1 {
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .hero-container p { color: #D1D5DB; font-size: 0.98rem; margin-bottom: 24px; max-width: 640px; }
+
+    .search-box-card {
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: var(--shadow-hero);
+      border-top: 5px solid var(--viva-yellow);
+    }
+    .search-form { display: flex; gap: 10px; align-items: stretch; }
+    @media (max-width: 640px) { .search-form { flex-direction: column; } }
+    .search-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #F9FAFB;
+      border: 2px solid #D1D5DB;
+      border-radius: 7px;
+      padding: 0 14px;
+      transition: border-color 0.2s;
+    }
+    .search-input-wrap:focus-within { border-color: var(--viva-red); background: #FFFFFF; }
+    .search-input-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 14px 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #111827;
+      outline: none;
+      text-transform: uppercase;
+    }
+    .search-input-wrap input::placeholder {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.92rem;
+      text-transform: none;
+      color: #9CA3AF;
+    }
+    .btn-track {
+      background: var(--viva-red);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 7px;
+      padding: 14px 28px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .btn-track:hover { background: var(--viva-red-dark); }
+
+    main.content-area {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: -28px auto 48px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .result-card {
+      background: var(--bg-white);
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      display: none;
+    }
+    .result-card.visible { display: block; }
+
+    .result-header {
+      background: #F9FAFB;
+      border-bottom: 1px solid var(--border-light);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .tracking-code-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+    .tracking-code-value { font-family: 'Space Mono', monospace; font-size: 1.4rem; font-weight: 700; color: #111827; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .status-transit { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+    .status-delivered { background: #D1FAE5; color: #065F46; border: 1px solid #10B981; }
+    .status-hold { background: #FEE2E2; color: #991B1B; border: 1px solid #EF4444; }
+    .status-registered { background: #E0E7FF; color: #1E40AF; border: 1px solid #6366F1; }
+
+    .progress-tracker { padding: 24px; border-bottom: 1px solid var(--border-light); }
+    .steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .step-item { text-align: center; }
+    .step-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #E5E7EB;
+      color: #6B7280;
+      border: 2px solid #D1D5DB;
+    }
+    .step-item.done .step-dot { background: var(--success); color: #FFFFFF; border-color: var(--success); }
+    .step-item.current .step-dot {
+      background: var(--viva-yellow);
+      color: #111827;
+      border-color: var(--viva-red);
+      box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.35);
+    }
+    .step-item.blocked .step-dot { background: var(--viva-red); color: #FFFFFF; border-color: var(--viva-red); }
+    .step-label { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
+    .step-item.done .step-label, .step-item.current .step-label { color: #111827; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      padding: 20px 24px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .meta-box small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .meta-box strong { font-size: 0.96rem; font-weight: 800; color: #111827; }
+
+    .alert-note {
+      margin: 16px 24px 0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #FEF2F2;
+      border-left: 4px solid var(--viva-red);
+      color: #991B1B;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .timeline-section { padding: 24px; }
+    .timeline-section h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .timeline-list {
+      border-left: 3px solid var(--viva-yellow);
+      margin-left: 10px;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .timeline-event { position: relative; }
+    .timeline-event::before {
+      content: "";
+      position: absolute;
+      left: -30px;
+      top: 4px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--viva-red);
+    }
+    .timeline-event:first-child::before { background: var(--viva-red); box-shadow: 0 0 0 4px rgba(212, 5, 17, 0.18); }
+    .event-time { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
+    .event-title { font-size: 0.96rem; font-weight: 800; color: #111827; margin: 2px 0; }
+    .event-loc { font-size: 0.82rem; font-weight: 600; color: #4B5563; }
+
+    .not-found-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      display: none;
+    }
+    .not-found-card.visible { display: block; }
+    .not-found-card h3 { color: var(--viva-red); font-size: 1.15rem; margin-bottom: 8px; }
+    .not-found-card p { color: var(--text-muted); font-size: 0.9rem; max-width: 480px; margin: 0 auto; }
+
+    .services-strip {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 20px;
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--viva-yellow);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .service-card h4 { font-size: 0.96rem; font-weight: 800; margin-bottom: 6px; color: #111827; }
+    .service-card p { font-size: 0.82rem; color: var(--text-muted); }
+
+    footer.site-footer {
+      background: #111827;
+      color: #9CA3AF;
+      padding: 26px 20px;
+      margin-top: auto;
+      border-top: 4px solid var(--viva-yellow);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.82rem;
+    }
+    .footer-links { display: flex; align-items: center; gap: 18px; }
+    .footer-link-btn {
+      background: none;
+      border: none;
+      color: #D1D5DB;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      user-select: none;
+    }
+    .footer-link-btn:hover { color: var(--viva-yellow); }
+
+    .admin-page-wrap {
+      display: none;
+      max-width: 960px;
+      width: 100%;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+    .admin-page-wrap.open { display: block; }
+
+    .admin-panel {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      border-top: 6px solid var(--viva-red);
+    }
+    .admin-header {
+      background: #111827;
+      color: #FFFFFF;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .admin-header h2 { font-size: 1.02rem; font-weight: 800; }
+    .btn-close-modal {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-body { padding: 20px; }
+
+    .form-section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--viva-red);
+      letter-spacing: 0.04em;
+      margin: 14px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .form-row-2 { grid-template-columns: 1fr; } }
+    .field-group { margin-bottom: 10px; }
+    .field-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+    .field-group input, .field-group select {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid #D1D5DB;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: #111827;
+      background: #F9FAFB;
+    }
+    .btn-admin {
+      padding: 11px 16px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-admin-primary { background: var(--viva-red); color: #FFFFFF; flex: 1; }
+    .btn-admin-secondary { background: #111827; color: var(--viva-yellow); }
+    .btn-admin-light { background: #F3F4F6; color: #111827; border: 1px solid #D1D5DB; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: #FFFFFF;
+      border-left: 4px solid var(--viva-yellow);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="top-utility">
+    <span data-i18n-html="utility_left">⚡ <strong>VIVA LIVRAISON EXPRESS</strong> — Réseau logistique international & national</span>
+    <span data-i18n="utility_right">🔒 Suivi temps réel 24h/24</span>
+  </div>
+
+  <header class="main-header">
+    <div class="header-inner">
+      <a href="#" class="brand" id="brandHomeBtn">
+        <div class="brand-badge"><span>VIVA</span></div>
+        <div class="brand-title">
+          <strong>Viva Livraison</strong>
+          <small data-i18n="brand_sub">Express Logistics</small>
+        </div>
+      </a>
+      <nav class="nav-pills">
+        <span class="active" data-i18n="nav_track">Suivre un colis</span>
+        <span data-i18n="nav_ship">Expédier</span>
+        <span data-i18n="nav_drop">Points relais</span>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="hero-container">
+      <span class="hero-kicker" data-i18n="hero_kicker">Suivi en temps réel</span>
+      <h1 data-i18n="hero_h1">Suivez votre envoi Viva Livraison</h1>
+      <p data-i18n="hero_p">Saisissez votre numéro de suivi pour consulter immédiatement la position de votre colis, les étapes de transit et l'estimation de livraison.</p>
+
+      <div class="search-box-card">
+        <form class="search-form" id="trackForm" autocomplete="off">
+          <div class="search-input-wrap">
+            <span aria-hidden="true">📦</span>
+            <input
+              type="text"
+              id="trackingInput"
+              placeholder="Entrez votre numéro de suivi (ex : VIVA-849201-BJ)" data-i18n-placeholder="track_placeholder"
+              maxlength="32"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-track">
+            <span data-i18n="btn_track">Rechercher ➔</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <main class="content-area">
+    <article class="result-card" id="resultCard">
+      <div class="result-header">
+        <div>
+          <div class="tracking-code-label" data-i18n="lbl_tracking">Numéro de suivi</div>
+          <div class="tracking-code-value" id="resTrackingNumber">—</div>
+        </div>
+        <div class="status-pill status-transit" id="resStatusBadge">En transit</div>
+      </div>
+
+      <div class="progress-tracker">
+        <div class="steps-row" id="progressSteps">
+          <div class="step-item" data-step="1">
+            <div class="step-dot">1</div>
+            <div class="step-label" data-i18n="step_1">Enregistré</div>
+          </div>
+          <div class="step-item" data-step="2">
+            <div class="step-dot">2</div>
+            <div class="step-label" data-i18n="step_2">En transit</div>
+          </div>
+          <div class="step-item" data-step="3">
+            <div class="step-dot">3</div>
+            <div class="step-label" data-i18n="step_3">En livraison</div>
+          </div>
+          <div class="step-item" data-step="4">
+            <div class="step-dot">✓</div>
+            <div class="step-label" data-i18n="step_4">Livré</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <small data-i18n="lbl_origin">Origine</small>
+          <strong id="resOrigin">—</strong>
+        </div>
+        <div class="meta-box">
+          <small data-i18n="lbl_destination">Destination</small>
+          <strong id="resDestination">—</strong>
+        </div>
+        <div class="meta-box">
+          <small data-i18n="lbl_hub">Hub actuel</small>
+          <strong id="resHub">—</strong>
+        </div>
+        <div class="meta-box">
+          <small data-i18n="lbl_eta">Livraison estimée</small>
+          <strong id="resEta">—</strong>
+        </div>
+        <div class="meta-box">
+          <small data-i18n="lbl_specs">Service & Poids</small>
+          <strong id="resSpecs">—</strong>
+        </div>
+        <div class="meta-box">
+          <small data-i18n="lbl_recipient">Destinataire (masqué)</small>
+          <strong id="resRecipient">—</strong>
+        </div>
+      </div>
+
+      <div class="alert-note" id="resAlertNote" style="display:none;"></div>
+
+      <div class="timeline-section">
+        <h3>
+          <span data-i18n="timeline_h3">Historique des étapes</span>
+          <span style="font-size:0.75rem; color:#6B7280; font-weight:600;" id="resEventCount">0 étape</span>
+        </h3>
+        <div class="timeline-list" id="resTimeline"></div>
+      </div>
+    </article>
+
+    <div class="not-found-card" id="notFoundCard">
+      <h3 data-i18n="not_found_h3">Numéro de suivi introuvable</h3>
+      <p data-i18n="not_found_p">Aucun colis ne correspond à ce numéro dans la base Viva Livraison. Vérifiez le code saisi ou réessayez.</p>
+    </div>
+
+    <section class="services-strip" aria-label="Engagements Viva Livraison">
+      <div class="service-card">
+        <h4 data-i18n="svc_1_h4">Livraison Express Prioritaire</h4>
+        <p data-i18n="svc_1_p">Acheminement rapide de vos plis et marchandises avec traçabilité à chaque point de contrôle.</p>
+      </div>
+      <div class="service-card">
+        <h4 data-i18n="svc_2_h4">Suivi Transparent</h4>
+        <p data-i18n="svc_2_p">Chaque passage en hub logistique ou contrôle douanier est horodaté et visible instantanément.</p>
+      </div>
+      <div class="service-card">
+        <h4 data-i18n="svc_3_h4">Protection des Données</h4>
+        <p data-i18n="svc_3_p">Les coordonnées sensibles des clients sont partiellement masquées sur l'interface publique.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div data-i18n-html="footer_copy">© 2026 <strong>Viva Livraison Express</strong>. Tous droits réservés.</div>
+      <div class="footer-links">
+        <span data-i18n="footer_terms">Conditions générales</span>
+        <span data-i18n="footer_privacy">Confidentialité</span>
+        <button type="button" class="footer-link-btn" id="aboutTriggerBtn">About</button>
+      </div>
+    </div>
+  </footer>
+
+  <section class="admin-page-wrap" id="adminPage" aria-labelledby="adminModalTitle" style="display:none;">
+    <div class="admin-panel">
+      <div class="admin-header">
+        <h2 id="adminModalTitle">⚙️ Administration Livraison (Cloudflare KV)</h2>
+        <button type="button" class="btn-close-modal" id="closeAdminBtn">← Retour au suivi</button>
+      </div>
+
+      <div class="admin-body">
+        <form id="adminShipmentForm" autocomplete="off">
+          <div class="form-section-title" style="margin-top:0;">1. Identification & Statut du colis</div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="admCode">Numéro de suivi *</label>
+              <div style="display:flex; gap:6px;">
+                <input type="text" id="admCode" placeholder="COLIS-123456-BJ" required style="text-transform:uppercase; font-family:'Space Mono',monospace;" />
+                <button type="button" class="btn-admin btn-admin-secondary" id="btnGenCode" title="Générer un numéro">🎲</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="admStatus">Statut actuel *</label>
+              <select id="admStatus">
+                <option value="registered">Enregistré / Pris en charge</option>
+                <option value="transit" selected>En transit</option>
+                <option value="customs">Contrôle douanier / Hub</option>
+                <option value="delivery">En cours de livraison</option>
+                <option value="delivered">Livré</option>
+                <option value="hold">Bloqué / Incident</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section-title">2. Itinéraire & Dates</div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="admOrigin">Origine (Ville, Pays) *</label>
+              <input type="text" id="admOrigin" placeholder="Ex : Cotonou, Bénin" required />
+            </div>
+            <div class="field-group">
+              <label for="admDestination">Destination (Ville, Pays) *</label>
+              <input type="text" id="admDestination" placeholder="Ex : Paris, France" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="admHub">Hub / Position actuelle *</label>
+              <input type="text" id="admHub" placeholder="Ex : Hub Aéroport Cadjèhoun" required />
+            </div>
+            <div class="field-group">
+              <label for="admEta">Date de livraison estimée *</label>
+              <input type="date" id="admEta" required />
+            </div>
+          </div>
+
+          <div class="form-section-title">3. Parties prenantes & Détails colis</div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="admSender">Expéditeur (Nom / Réf)</label>
+              <input type="text" id="admSender" placeholder="Ex : Société Atlantique SARL" />
+            </div>
+            <div class="field-group">
+              <label for="admRecipient">Destinataire (Nom)</label>
+              <input type="text" id="admRecipient" placeholder="Ex : Jean Kouassi" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="admService">Type de service</label>
+              <select id="admService">
+                <option value="Express Worldwide">Express Worldwide</option>
+                <option value="Express National">Express National</option>
+                <option value="Cargo Standard">Cargo Standard</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="admWeight">Poids / Colis</label>
+              <input type="text" id="admWeight" placeholder="Ex : 4.5 kg (1 colis)" value="2.5 kg (1 colis)" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="admAlertNote">Note publique / Motif de blocage (optionnel)</label>
+            <input type="text" id="admAlertNote" placeholder="Ex : En attente de dédouanement ou complément d'adresse" />
+          </div>
+
+          <div class="form-section-title">4. Ajouter une étape à la chronologie</div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="admEventLocation">Lieu de l'étape</label>
+              <input type="text" id="admEventLocation" placeholder="Ex : Centre de tri Lomé" />
+            </div>
+            <div class="field-group">
+              <label for="admEventDateTime">Date & Heure</label>
+              <input type="datetime-local" id="admEventDateTime" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="admEventLabel">Description de l'étape</label>
+            <input type="text" id="admEventLabel" placeholder="Ex : Colis arrivé au centre de tri international" />
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:14px;">
+            <button type="submit" class="btn-admin btn-admin-primary">💾 Enregistrer dans Cloudflare KV</button>
+            <button type="button" class="btn-admin btn-admin-light" id="btnNewForm">Nouveau</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API_ENDPOINT = "/api/shipments";
+
+    function sanitizeText(str) {
+      return String(str || '').replace(/[<>&"'`]/g, (c) => ({
+        '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;', '`': '&#96;'
+      }[c]));
+    }
+
+    function maskRecipientName(fullName) {
+      const clean = (fullName || '').trim();
+      if (!clean) return window.VivaI18n.t('client_fallback');
+      return clean.split(/\s+/).map(part => {
+        if (part.length <= 2) return part[0] + '*';
+        return part.slice(0, 2) + '*'.repeat(Math.min(5, part.length - 2));
+      }).join(' ');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    const STATUS_CONFIG = {
+      registered: { labelKey: 'status_registered', css: 'status-registered', step: 1 },
+      transit:    { labelKey: 'status_transit', css: 'status-transit', step: 2 },
+      customs:    { labelKey: 'status_customs', css: 'status-transit', step: 2 },
+      delivery:   { labelKey: 'status_delivery', css: 'status-transit', step: 3 },
+      delivered:  { labelKey: 'status_delivered', css: 'status-delivered', step: 4 },
+      hold:       { labelKey: 'status_hold', css: 'status-hold', step: 2 }
+    };
+
+    function getStatusLabel(statusKey) {
+      const cfg = STATUS_CONFIG[statusKey] || STATUS_CONFIG.transit;
+      return window.VivaI18n.t(cfg.labelKey);
+    }
+
+    async function fetchShipmentByCode(code) {
+      const clean = (code || '').trim().toUpperCase();
+      if (!clean) return null;
+      const res = await fetch(`${API_ENDPOINT}?code=${encodeURIComponent(clean)}`);
+      if (!res.ok) throw new Error("Erreur réseau");
+      const data = await res.json();
+      return data.found ? data.shipment : null;
+    }
+
+    async function saveShipmentToCloud(shipment) {
+      const res = await fetch(API_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(shipment)
+      });
+      if (!res.ok) throw new Error("Échec d'enregistrement");
+      return await res.json();
+    }
+
+    async function renderTrackingResult(code) {
+      const resultCard = document.getElementById('resultCard');
+      const notFoundCard = document.getElementById('notFoundCard');
+
+      try {
+        const shipment = await fetchShipmentByCode(code);
+        if (!shipment) {
+          resultCard.classList.remove('visible');
+          notFoundCard.classList.add('visible');
+          return;
+        }
+
+        notFoundCard.classList.remove('visible');
+        resultCard.classList.add('visible');
+
+        const cfg = STATUS_CONFIG[shipment.status] || STATUS_CONFIG.transit;
+        document.getElementById('resTrackingNumber').textContent = shipment.code;
+        const badge = document.getElementById('resStatusBadge');
+        badge.textContent = getStatusLabel(shipment.status);
+        badge.className = 'status-pill ' + cfg.css;
+
+        document.querySelectorAll('#progressSteps .step-item').forEach(el => {
+          const s = Number(el.dataset.step);
+          el.classList.remove('done', 'current', 'blocked');
+          if (shipment.status === 'delivered') {
+            el.classList.add('done');
+          } else if (s < cfg.step) {
+            el.classList.add('done');
+          } else if (s === cfg.step) {
+            el.classList.add(shipment.status === 'hold' ? 'blocked' : 'current');
+          }
+        });
+
+        document.getElementById('resOrigin').textContent = shipment.origin;
+        document.getElementById('resDestination').textContent = shipment.destination;
+        document.getElementById('resHub').textContent = shipment.hub;
+        document.getElementById('resEta').textContent = shipment.eta || window.VivaI18n.t('eta_tbd');
+        document.getElementById('resSpecs').textContent = `${shipment.service} • ${shipment.weight}`;
+        document.getElementById('resRecipient').textContent = maskRecipientName(shipment.recipient);
+
+        const alertBox = document.getElementById('resAlertNote');
+        if (shipment.alertNote && shipment.alertNote.trim()) {
+          alertBox.style.display = 'block';
+          alertBox.textContent = window.VivaI18n.t('alert_prefix') + shipment.alertNote;
+        } else {
+          alertBox.style.display = 'none';
+        }
+
+        const events = shipment.events || [];
+        const unitWord = events.length > 1 ? window.VivaI18n.t('step_plural') : window.VivaI18n.t('step_singular');
+        document.getElementById('resEventCount').textContent = `${events.length} ${unitWord}`;
+        document.getElementById('resTimeline').innerHTML = events.map(ev => `
+          <div class="timeline-event">
+            <div class="event-time">${sanitizeText(ev.time)}</div>
+            <div class="event-title">${sanitizeText(ev.title)}</div>
+            <div class="event-loc">📍 ${sanitizeText(ev.location)}</div>
+          </div>
+        `).join('');
+
+        resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch (err) {
+        showToast("⚠️ Impossible de contacter le Worker Cloudflare.");
+      }
+    }
+
+    const adminPage = document.getElementById('adminPage');
+    const heroSection = document.querySelector('.hero-section');
+    const mainContent = document.querySelector('main.content-area');
+
+    function openAdminPanel() {
+      setDefaultEventDateTime();
+      if (heroSection) heroSection.style.display = 'none';
+      if (mainContent) mainContent.style.display = 'none';
+      if (adminPage) {
+        adminPage.style.display = 'block';
+        adminPage.classList.add('open');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeAdminPanel() {
+      if (adminPage) {
+        adminPage.classList.remove('open');
+        adminPage.style.display = 'none';
+      }
+      if (heroSection) heroSection.style.display = '';
+      if (mainContent) mainContent.style.display = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('aboutTriggerBtn').addEventListener('click', () => {
+      openAdminPanel();
+    });
+
+    document.getElementById('closeAdminBtn').addEventListener('click', closeAdminPanel);
+
+    function setDefaultEventDateTime() {
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      document.getElementById('admEventDateTime').value = now.toISOString().slice(0, 16);
+      if (!document.getElementById('admEta').value) {
+        const eta = new Date(Date.now() + 3 * 86400000);
+        document.getElementById('admEta').value = eta.toISOString().split('T')[0];
+      }
+    }
+
+    document.getElementById('btnGenCode').addEventListener('click', () => {
+      const rand = Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('admCode').value = `VIVA-${rand}-BJ`;
+    });
+
+    document.getElementById('btnNewForm').addEventListener('click', () => {
+      document.getElementById('adminShipmentForm').reset();
+      document.getElementById('admWeight').value = '2.5 kg (1 colis)';
+      setDefaultEventDateTime();
+    });
+
+    document.getElementById('adminShipmentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('admCode').value.trim().toUpperCase();
+      if (!code) return;
+
+      let existing = null;
+      try { existing = await fetchShipmentByCode(code); } catch (_) {}
+
+      const events = existing && Array.isArray(existing.events) ? [...existing.events] : [];
+      const evLabel = document.getElementById('admEventLabel').value.trim();
+      const evLoc = document.getElementById('admEventLocation').value.trim() || document.getElementById('admHub').value.trim();
+      const evDtRaw = document.getElementById('admEventDateTime').value;
+      const evTime = evDtRaw ? evDtRaw.replace('T', ' ') : new Date().toISOString().slice(0, 16).replace('T', ' ');
+
+      if (evLabel) {
+        events.unshift({ time: evTime, location: evLoc, title: evLabel });
+      } else if (!events.length) {
+        events.unshift({ time: evTime, location: evLoc, title: 'Colis enregistré dans Viva Livraison' });
+      }
+
+      const shipment = {
+        code,
+        status: document.getElementById('admStatus').value,
+        origin: document.getElementById('admOrigin').value.trim(),
+        destination: document.getElementById('admDestination').value.trim(),
+        hub: document.getElementById('admHub').value.trim(),
+        eta: document.getElementById('admEta').value,
+        sender: document.getElementById('admSender').value.trim(),
+        recipient: document.getElementById('admRecipient').value.trim(),
+        service: document.getElementById('admService').value,
+        weight: document.getElementById('admWeight').value.trim() || '1 kg',
+        alertNote: document.getElementById('admAlertNote').value.trim(),
+        events
+      };
+
+      try {
+        await saveShipmentToCloud(shipment);
+        document.getElementById('trackingInput').value = code;
+        await renderTrackingResult(code);
+        showToast(`✅ Colis ${code} enregistré en ligne !`);
+      } catch (err) {
+        showToast("❌ Erreur lors de l'enregistrement sur Cloudflare.");
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('trackForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderTrackingResult(document.getElementById('trackingInput').value);
+      });
+
+      document.querySelectorAll('.demo-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const code = chip.dataset.code;
+          document.getElementById('trackingInput').value = code;
+          renderTrackingResult(code);
+        });
+      });
+
+      document.getElementById('brandHomeBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('resultCard').classList.remove('visible');
+        document.getElementById('notFoundCard').classList.remove('visible');
+        document.getElementById('trackingInput').value = '';
+      });
+    });
+  </script>
+</body>
+</html>
